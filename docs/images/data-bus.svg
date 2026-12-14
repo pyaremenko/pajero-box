@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
   <rect width="1000" height="520" rx="18" fill="#000"/>
-  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">The amplifier DATA line (electrical, simplified)</text>
-  <text x="30" y="62" fill="#8E8E93" font-size="13">Our redrawing of the input stage in the CV-0MW7B51 service manual. Component values from the manual; the master side is an assumption.</text>
+  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">Amplifier DATA line, simplified electrical diagram</text>
+  <text x="30" y="62" fill="#8E8E93" font-size="13">Input stage after the CV-0MW7B51 service manual. Component values are taken from the manual. The master side is an assumption.</text>
 
   <!-- master side -->
   <rect x="30" y="90" width="300" height="250" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
@@ -64,13 +64,13 @@
   <text x="830" y="314" fill="#AEAEB2" font-size="10">DSP: AKM AK7732</text>
 
   <!-- waveform -->
-  <text x="30" y="378" fill="#fff" font-size="15" font-weight="700">On the wire</text>
-  <text x="30" y="398" fill="#8E8E93" font-size="12">idle ≈ battery voltage, bits pull it down. 14100 baud (≈ 70.9 µs/bit), 8 data bits, even parity, 1 stop, LSB first.</text>
+  <text x="30" y="378" fill="#fff" font-size="15" font-weight="700">Waveform</text>
+  <text x="30" y="398" fill="#8E8E93" font-size="12">The idle level equals the battery voltage, and bits pull the line to ground. 14100 baud (70.9 µs per bit), 8E1, LSB first.</text>
   <path fill="none" d="M40 425 H120 V475 H155 V425 H190 V475 H260 V425 H295 V475 H330 V425 H400 V475 H435 V425 H520 V475 H555 V425 H640 V475 H710 V425 H960" stroke="#FF9F0A" stroke-width="2.5"/>
   <text x="44" y="418" fill="#8E8E93" font-size="11">+12…14 V</text>
   <text x="44" y="492" fill="#8E8E93" font-size="11">0 V</text>
   <text x="125" y="492" fill="#AEAEB2" font-size="10">start</text>
   <text x="720" y="452" fill="#AEAEB2" font-size="11">≈ 0.7 ms per byte, ≈ 2 ms between byte starts;</text>
   <text x="720" y="468" fill="#AEAEB2" font-size="11">amp replies after ≈ 3.5 ms [F]</text>
-  <text x="30" y="510" fill="#636366" font-size="11">Never connect DATA or P-ON straight to a 3.3 V / 5 V pin. Shape of the waveform: illustrative, not a capture.</text>
+  <text x="30" y="510" fill="#636366" font-size="11">DATA and P-ON must not be connected directly to a 3.3 V or 5 V pin. The waveform is a drawing, not a measurement.</text>
 </svg>

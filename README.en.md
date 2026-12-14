@@ -1,66 +1,56 @@
-<p align="center">
-  <img src="docs/images/app-amp.png" width="760" alt="Pajero Sound on a Teyes CC3">
-</p>
+# Pajero Box
 
-<h1 align="center">Pajero Box</h1>
+[Українська версія](README.md)
 
-<p align="center">
-  Full control of the factory <b>Rockford Fosgate</b> amplifier in the <b>Mitsubishi Pajero IV</b> from a <b>Teyes CC3</b> head unit<br>
-  fader · balance · subwoofer · bass/mid/treble · sound field · Dolby Pro Logic II — no root, no new wiring
-</p>
+Pajero Box lets a Teyes CC3 head unit control the factory Rockford Fosgate amplifier of a Mitsubishi Pajero IV.
+The project consists of a patch for the stock firmware of the Hiworld MT08 canbox and the Pajero Sound app for the
+head unit. It needs no root access and no wiring changes.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0A84FF" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/status-tested%20in%20the%20car-30D158" alt="status">
-  <a href="README.md"><img src="https://img.shields.io/badge/мова-українська-2C2C2E" alt="Ukrainian"></a>
-</p>
+The system has been tested in a 2007 Pajero IV with an 8701A222 amplifier, a Teyes CC3 head unit and a Hiworld
+MT08 canbox. The patch also passes 77 automated checks in an emulator. Other cars have not been tested yet, so the
+first run on another car should use the firmware build that limits the amplifier volume to 30.
 
----
+## Problem
 
-> ✅ **Status:** tested in the author's car (Pajero IV 2007, Rockford 8701A222, Teyes CC3, Hiworld MT08): it works.
-> It also passes 77 automated checks in an emulator. That is one car so far: on yours, start with the build capped at
-> volume 30. You can roll back by flashing the stock file the same way.
+The 8701A222 amplifier has only two analog inputs, and its own DSP processes all 11 channels. This DSP accepts
+commands only over a one-wire digital bus called DATA. After a Teyes head unit is installed, sound works, but
+fader, balance, subwoofer and tone do not change, because the stock canbox sends fixed values to the amplifier.
 
-## Why
+The patch makes the canbox pass the head unit settings to the amplifier. The canbox stores these settings in its
+own flash memory and applies them at every power-on. It also reads the replies of the amplifier and reports them
+to the head unit. The other canbox functions remain Hiworld stock code, including CAN, the steering wheel buttons,
+the door signals and the firmware update. The Pajero Sound app provides the amplifier screen that Teyes does not
+have for the HIWORLD Pajero profile.
 
-With an aftermarket Teyes head unit the sound works, but **fader, balance, subwoofer and tone do nothing**: the
-Rockford amplifier has only two analog inputs, and all 11 channels are processed by its own DSP, which only
-listens to digital commands on a one-wire bus. The canbox in the kit just switches the amp on with fixed settings.
+![Connection diagram](docs/images/system.svg)
 
-**Pajero Box** is:
+## Supported devices
 
-1. **A patch for the stock Hiworld MT08 canbox firmware.** The box passes your settings to the amplifier,
-   **stores them in its own flash** and restores them at every power-on. It also reads the amplifier's replies and
-   reports them to the head unit. CAN, steering buttons, doors and updates stay Hiworld's stock code, unchanged.
-2. **The Pajero Sound app** for Teyes: the amplifier screen that Teyes lacks for this profile. It has a top-down
-   cabin view with fader/balance, tone, subwoofer, sound fields, channel diagnostics and a Teyes DSP neutraliser.
-
-![System](docs/images/system.svg)
-
-## Supported
-
-| | |
+| Component | Model |
 |---|---|
-| Car | Mitsubishi Pajero IV **2006–2012** with Rockford Fosgate **8701A114 / 8701A222** (11 channels) |
-| Head unit | Teyes CC3 (FYT), profile **HIWORLD → Mitsubishi → Pajero 2011** |
-| Canbox | **Hiworld MT08** (`MT08.20 (GB)`, "Fit for: 11 Pajero"), firmware `H1H2MT083A-250722` |
-| Not supported | Pajero 2013+ (amp 8701A475, IE-BUS); SimpleSoft and other Hiworld boxes |
+| Car | Mitsubishi Pajero IV 2006–2012 |
+| Amplifier | Rockford Fosgate 8701A114 or 8701A222 (CV-0MW7B51), 11 channels |
+| Head unit | Teyes CC3 (Android 10, FYT platform, UIS7862 SoC), 1280×720 or 2000×1200 screen |
+| Teyes service | `com.syu.ms` 24.x or 26.x (tested on 26.0109), profile HIWORLD → Mitsubishi → Pajero 2011 |
+| Canbox | Hiworld MT08 (STM32F103-class MCU), stock firmware `H1H2MT083A-250722` |
+| App | Pajero Sound 0.7.0, Android 7 or newer |
 
-## Platform
+The 8701A475 amplifier of 2013 and later cars uses the IE-BUS and is not supported. SimpleSoft canboxes and other
+Hiworld models are not supported either.
 
-| Layer | Runs on |
-|---|---|
-| Head unit | **Teyes CC3** — Android 10, FYT platform (UIS7862 SoC), 1280×720 screen; CC3 2K — 2000×1200 |
-| Teyes service | `com.syu.ms` 24.x and 26.x (tested on 26.0109), profile HIWORLD → Mitsubishi → Pajero 2011 |
-| App | Pajero Sound 0.7.0 — Kotlin + Jetpack Compose, Android 7+ (minSdk 24), no root, no internet permission |
-| Canbox | **Hiworld MT08** — STM32F103-class MCU (Cortex-M3), stock firmware `H1H2MT083A-250722` + PJ5 patch (~2.6 KB) |
-| Buses | head unit ↔ canbox: UART 38400 8N1 · canbox ↔ amp: one-wire 12 V, 14100 8E1 |
-| Amplifier | **Rockford Fosgate 8701A222** (CV-0MW7B51-2), 11 channels, AKM AK7732 DSP |
-| Car | **Mitsubishi Pajero IV (V98W) 2007** — the car it was tested in |
+## Installation
+
+The firmware and app files are published on the [releases](../../releases) page. The firmware is installed from
+the Teyes menu "Settings → Factory settings (password 168) → Original Car Agreement → CAN box upgrade". After a
+restart, "About → CAN protocol version" shows `H1H2MT083A-PJ5-30` or `H1H2MT083A-PJ5-45`. After that the APK is
+installed and the Settings tab is opened. The full guide with the rollback procedure is in
+[docs/INSTALL.md](docs/INSTALL.md) in Ukrainian, and the release contains a PDF version of it. The protocol tables
+in [docs/PROTOCOLS.md](docs/PROTOCOLS.md) and the diagrams in `docs/images/` can be read without knowledge of
+Ukrainian.
 
 ## Screenshots
 
-**Teyes CC3, 1280×720**
+The first table shows the app tabs on a 1280×720 screen.
 
 | | |
 |---|---|
@@ -68,49 +58,37 @@ listens to digital commands on a one-wire bus. The canbox in the kit just switch
 | ![Channels](docs/images/app-channels.png) | ![Settings](docs/images/app-settings.png) |
 | ![Teyes DSP](docs/images/app-dsp.png) | ![Diagnostics](docs/images/app-diag.png) |
 
-**Teyes CC3 2K, 2000×1200** — same UI, no scrolling
+The second table shows the same tabs on the 2000×1200 screen of the Teyes CC3 2K.
 
 | | |
 |---|---|
 | ![Amplifier 2K](docs/images/app-2k-amp.png) | ![Settings 2K](docs/images/app-2k-settings.png) |
 | ![Tone 2K](docs/images/app-2k-tone.png) | ![Channels 2K](docs/images/app-2k-channels.png) |
 
-**Firmware stand** — the stock MT08 image + patch in the STM32F103 emulator: commands from the app, decoded amp
-state, frames on the DATA bus and the `7A` status frame to the head unit.
+The firmware stand runs the stock MT08 image with the patch in an STM32F103 emulator. It shows the commands from
+the app, the decoded amplifier state, the frames on the DATA bus and the status frame that the canbox sends to the
+head unit.
 
 ![Firmware stand](docs/images/emu-stand.png)
 
-## Quick start
+## Operation
 
-1. Download the latest [release](../../releases): `PajeroBox-MT08-PJ5-30.iap`, `PajeroSound-*.apk`, `SHA256SUMS.txt`.
-2. Teyes → Settings → Factory (**168**) → Original Car Agreement → **CAN box upgrade** → pick the `.iap` → START.
-3. Check About → CAN protocol version = `H1H2MT083A-PJ5-30`.
-4. Install the APK and open **Settings**: it should show "Amplifier reports …".
-
-The detailed guide (in Ukrainian), including rollback, is in [docs/INSTALL.md](docs/INSTALL.md). The release also
-contains it as a PDF. The protocol tables in [docs/PROTOCOLS.md](docs/PROTOCOLS.md) and the diagrams in
-`docs/images/` are language-neutral.
-
-## How it works, in one paragraph
-
-Teyes sends `cmd(1, {item, value})` to its canbox service, which becomes the Hiworld frame
-`5A A5 02 1B item value CS` on the canbox UART. The stock MT08 firmware ignores `1B`. Our patch, about 2.6 KB
-appended to the image plus 4 hooked calls, turns items `A0..A9` into Rockford bus frames:
-`21 VV FF BB 00` (volume/fader/balance) and `23 ab cd ef gh` (tone, subwoofer, sound field, EQ, PL II position).
-It saves them as 16-byte records in flash page `0x0801F400` and replays them in the stock start-up frames. It also
-parses the amplifier's acknowledgements and the state reply, and sends `5A A5 18 7A …` once a second.
-Teyes ignores that frame; the app reads it through the raw UART tap. Until the first patch command arrives, the
-box behaves exactly like the stock box, byte for byte.
+Teyes converts the call `cmd(1, {item, value})` of its canbox service into the Hiworld frame
+`5A A5 02 1B item value CS` on the canbox UART. The stock MT08 firmware ignores command `1B`. The patch adds about
+2.6 KB of code to the image and hooks four calls of the stock code. It converts items `A0` to `A9` into Rockford
+bus frames. The frame `21 VV FF BB 00` carries volume, fader and balance, and the frame `23 ab cd ef gh` carries
+tone, subwoofer, sound field, equaliser and Pro Logic II position. The patch saves the values as 16-byte records in
+flash page `0x0801F400` and inserts them into the stock start-up frames. It parses the acknowledgements and the
+state reply of the amplifier and sends the frame `5A A5 18 7A …` once per second. Teyes ignores this frame, and the
+app reads it from the raw UART data that the Teyes service forwards. Before the first patch command arrives, the
+canbox sends exactly the same bytes as the stock firmware.
 
 ## License and trademarks
 
-Code and documentation: **MIT** ([LICENSE](LICENSE)). This is an unofficial, non-commercial project, not
-affiliated with Rockford Corporation, Mitsubishi Motors, Teyes/FYT or Hiworld.
-
-- The **Rockford Fosgate logo** in the released app is a trademark of Rockford Corporation. It is used only to
-  identify the amplifier the app controls. It is not in this repository and is not covered by MIT.
-- The **`.iap` files** contain Hiworld's stock firmware with our patch. Hiworld's code is not ours and is not
-  under MIT.
-- The Inter font is licensed under SIL OFL 1.1.
-
-See [NOTICE.md](NOTICE.md).
+The project code and documentation are distributed under the MIT license ([LICENSE](LICENSE)). The project is
+unofficial and non-commercial and is not affiliated with Rockford Corporation, Mitsubishi Motors, Teyes, FYT or
+Hiworld. The Rockford Fosgate logo in the released app is a trademark of Rockford Corporation and identifies the
+amplifier that the app controls. The logo is not part of this repository, and the MIT license does not apply to
+it. The `.iap` files contain Hiworld stock firmware, which does not belong to the project and is not distributed
+under the MIT license. The Inter font is distributed under the SIL OFL 1.1, and details on all third-party material
+are given in [NOTICE.md](NOTICE.md).

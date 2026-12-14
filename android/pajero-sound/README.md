@@ -1,22 +1,24 @@
 # Pajero Sound
 
-Android app (Kotlin + Jetpack Compose) for the Teyes CC3: controls the factory Rockford Fosgate amplifier through a
-patched Hiworld MT08 canbox and the Teyes 27-band DSP (com.syu.ms, SOUND module). No root. Screens and modes:
-[../../docs/APP.md](../../docs/APP.md).
+Pajero Sound is an Android app for the Teyes CC3, written in Kotlin with Jetpack Compose. It controls the factory
+Rockford Fosgate amplifier through a patched Hiworld MT08 canbox and the 27-band Teyes DSP through the SOUND module
+of `com.syu.ms`, and it does not need root access. The tabs and volume modes are described in
+[docs/APP.md](../../docs/APP.md).
 
 ```bash
 cd android
 ./gradlew :pajero-sound:testReleaseUnitTest :pajero-sound:assembleRelease
 ```
 
-- **Signing:** `android/keystore.properties` (see [../../docs/BUILD.md](../../docs/BUILD.md)); without it the
-  release APK is debug-signed.
-- **Logo (optional, not in git):** `branding/logo.png` and `branding/logo_emblem.png` (512×512, white on
-  transparent). The official release uses the Rockford Fosgate logo to identify the amplifier, see
-  [../../NOTICE.md](../../NOTICE.md). Without the files the app shows a text label and the system icon.
-- **Fonts:** Inter (SIL OFL 1.1, [FONT-LICENSE-Inter.txt](FONT-LICENSE-Inter.txt)) in `src/main/res/font/`. If you
-  hold a licence for SF Pro on your platform, `branding/fonts/SF-Pro-*.otf` is used instead; it is never bundled.
-- **Canbox types:** "Hiworld MT08 (patched)" is the supported path. "PajeroBox bridge (XP 2014)" is an experimental
-  mode for a separate bridge board that is not part of this repository.
-- **UI:** English, black background, Apple dark surfaces (`#1C1C1E` / `#2C2C2E`), accent `#0A84FF`, touch targets
-  ≥ 64 dp; fits 1280×720 and 2000×1200 without scrolling.
+The signing key is configured in `android/keystore.properties`, as described in [docs/BUILD.md](../../docs/BUILD.md).
+Without this file the release APK is signed with the debug key. The logo files `branding/logo.png` and
+`branding/logo_emblem.png` (512×512, white on transparent) are not stored in git. The official release uses the
+Rockford Fosgate logo to identify the amplifier, as stated in [NOTICE.md](../../NOTICE.md), and a build without
+these files shows a text label and the system icon. The Inter font in `src/main/res/font/` is distributed under the
+SIL OFL 1.1 ([FONT-LICENSE-Inter.txt](FONT-LICENSE-Inter.txt)). If SF Pro font files are placed in
+`branding/fonts/`, the build uses them instead of Inter, and they are never included in the repository.
+
+The supported canbox type is "Hiworld MT08 (patched)". The type "PajeroBox bridge (XP 2014)" belongs to an
+experimental bridge board that is not part of this repository. The interface is in English and uses a black
+background, dark surfaces `#1C1C1E` and `#2C2C2E`, the accent colour `#0A84FF` and touch targets of at least 64 dp.
+It fits 1280×720 and 2000×1200 screens without scrolling.

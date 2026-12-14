@@ -114,7 +114,7 @@
 <text x="532" y="575" fill="#fff" font-size="12" font-weight="500">6 / 13</text>
 <text x="606" y="575" fill="#AEAEB2" font-size="12">42 / 49</text>
 <text x="686" y="575" fill="#fff" font-size="12" font-weight="400">Centre + / −</text>
-<rect x="30" y="604" width="14" height="14" rx="3" fill="#FF9F0A"/><text x="50" y="615" fill="#AEAEB2" font-size="12">control (what the canbox uses)</text>
+<rect x="30" y="604" width="14" height="14" rx="3" fill="#FF9F0A"/><text x="50" y="615" fill="#AEAEB2" font-size="12">control lines used by the canbox</text>
 <rect x="268" y="604" width="14" height="14" rx="3" fill="#30D158"/><text x="288" y="615" fill="#AEAEB2" font-size="12">audio in</text>
 <rect x="365" y="604" width="14" height="14" rx="3" fill="#64D2FF"/><text x="385" y="615" fill="#AEAEB2" font-size="12">speaker out</text>
 <rect x="481" y="604" width="14" height="14" rx="3" fill="#FF453A"/><text x="501" y="615" fill="#AEAEB2" font-size="12">+B</text>

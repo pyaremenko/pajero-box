@@ -62,11 +62,11 @@ def main():
     if m:
         ver = m.group(1)
     cover = ('<div class="cover"><div class="t">Pajero Box</div>'
-             '<div class="s">Керування штатним підсилювачем Rockford Fosgate з Teyes CC3 · Pajero Sound %s</div>'
-             '<div class="n">Неофіційний некомерційний проєкт, MIT. Rockford Fosgate — торгова марка Rockford '
-             'Corporation; прошивка в .iap містить стоковий код Hiworld (не наш, не під MIT). Див. NOTICE.md. '
-             'Перевірено на машині автора (Pajero IV 2007, Teyes CC3, Hiworld MT08).</div></div>') % html.escape(ver)
-    doc = '<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Pajero Box — інструкція</title><style>%s</style></head><body>%s%s</body></html>' % (
+             '<div class="s">Керування штатним підсилювачем Rockford Fosgate з магнітоли Teyes CC3. Pajero Sound %s</div>'
+             '<div class="n">Неофіційний некомерційний проєкт, ліцензія MIT. Rockford Fosgate є торговельною маркою Rockford '
+             'Corporation. Файли .iap містять стокову прошивку Hiworld, яка не поширюється за ліцензією MIT (див. NOTICE.md). '
+             'Систему перевірено на автомобілі Pajero IV 2007 року з магнітолою Teyes CC3 і канбоксом Hiworld MT08.</div></div>') % html.escape(ver)
+    doc = '<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Pajero Box. Інструкція</title><style>%s</style></head><body>%s%s</body></html>' % (
         CSS, cover, '\n'.join(parts))
     with tempfile.TemporaryDirectory() as tmp:
         page = os.path.join(tmp, 'doc.html')

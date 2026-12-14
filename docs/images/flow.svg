@@ -5,7 +5,7 @@
     <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#30D158"/></marker>
   </defs>
   <rect width="1000" height="560" rx="18" fill="#000"/>
-  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">How one setting travels (example: balance 2 steps to the left)</text>
+  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">Signal path of one setting (balance set 2 steps to the left)</text>
   <text x="30" y="62" fill="#8E8E93" font-size="13">Checksums: Hiworld CS = (LEN + CMD + ΣDATA − 1) mod 256 · Rockford CS = (0xFF − Σbytes − n_data) mod 256</text>
 
   <!-- lanes -->
@@ -50,5 +50,5 @@
   <text x="392" y="486" fill="#8E8E93" font-size="11">every second: amp state + stored values</text>
   <path d="M375 510 H130" stroke="#30D158" stroke-width="2.5" marker-end="url(#g)"/>
   <text x="140" y="502" fill="#fff" font-size="12">raw UART tap (CANBUS 1019)</text>
-  <text x="140" y="530" fill="#8E8E93" font-size="11">app shows "Amplifier reports …"</text>
+  <text x="140" y="530" fill="#8E8E93" font-size="11">shown in the Settings tab</text>
 </svg>
