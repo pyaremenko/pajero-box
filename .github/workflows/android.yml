@@ -1,0 +1,19 @@
+name: app
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Unit tests + debug-signed build (no logo, no release key)
+        working-directory: android
+        # the ubuntu runner ships the Android SDK (ANDROID_HOME); AGP fetches missing platform/build-tools itself
+        run: ./gradlew --no-daemon :pajero-sound:testReleaseUnitTest :pajero-sound:assembleRelease :mock-syu-ms:assembleRelease

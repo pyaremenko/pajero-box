@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 681" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="1000" height="681" rx="18" fill="#000"/>
+<text x="30" y="40" fill="#fff" font-size="20" font-weight="700">Rockford Fosgate 8701A114 / 8701A222 (CV-0MW7B51) connectors</text>
+<text x="30" y="62" fill="#8E8E93" font-size="13">"Amp pin" = number on the amplifier housing. "Harness" = the same cavity in the car harness numbering (E-37 / E-38 / E-36).</text>
+<rect x="30" y="85" width="460" height="350" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
+<text x="48" y="113" fill="#fff" font-size="15" font-weight="700">P002 · 18-pin "POWER SUPPLY"</text>
+<text x="48" y="132" fill="#8E8E93" font-size="11">harness E-37 (21–38) · big connector</text>
+<text x="48" y="151" fill="#636366" font-size="10" font-weight="600">AMP PIN</text><text x="126" y="151" fill="#636366" font-size="10" font-weight="600">HARNESS</text><text x="206" y="151" fill="#636366" font-size="10" font-weight="600">SIGNAL</text>
+<rect x="40" y="161" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="161" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="52" y="179" fill="#fff" font-size="12" font-weight="500">1 / 9</text>
+<text x="126" y="179" fill="#AEAEB2" font-size="12">28 / 38</text>
+<text x="206" y="179" fill="#fff" font-size="12" font-weight="400">Front L door + / −</text>
+<rect x="40" y="191" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="191" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="52" y="209" fill="#fff" font-size="12" font-weight="500">2 / 10</text>
+<text x="126" y="209" fill="#AEAEB2" font-size="12">27 / 37</text>
+<text x="206" y="209" fill="#fff" font-size="12" font-weight="400">Front R door + / −</text>
+<rect x="40" y="221" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="221" width="5" height="26" rx="2" fill="#FF453A"/>
+<text x="52" y="239" fill="#fff" font-size="12" font-weight="500">4, 11, 12</text>
+<text x="126" y="239" fill="#AEAEB2" font-size="12">25, 36, 35</text>
+<text x="206" y="239" fill="#fff" font-size="12" font-weight="400">+B battery (always +12 V)</text>
+<rect x="40" y="251" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="251" width="5" height="26" rx="2" fill="#8E8E93"/>
+<text x="52" y="269" fill="#fff" font-size="12" font-weight="500">5, 15, 16</text>
+<text x="126" y="269" fill="#AEAEB2" font-size="12">24, 32, 31</text>
+<text x="206" y="269" fill="#fff" font-size="12" font-weight="400">GND</text>
+<rect x="40" y="281" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="281" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="52" y="299" fill="#fff" font-size="12" font-weight="500">7 / 17</text>
+<text x="126" y="299" fill="#AEAEB2" font-size="12">22 / 30</text>
+<text x="206" y="299" fill="#fff" font-size="12" font-weight="400">Woofer coil 1 + / −</text>
+<rect x="40" y="311" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="311" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="52" y="329" fill="#fff" font-size="12" font-weight="500">8 / 18</text>
+<text x="126" y="329" fill="#AEAEB2" font-size="12">21 / 29</text>
+<text x="206" y="329" fill="#fff" font-size="12" font-weight="400">Woofer coil 2 + / −</text>
+<rect x="40" y="341" width="440" height="26" rx="7" fill="#3A2A10"/>
+<rect x="40" y="341" width="5" height="26" rx="2" fill="#FF9F0A"/>
+<text x="52" y="359" fill="#fff" font-size="12" font-weight="700">13</text>
+<text x="126" y="359" fill="#AEAEB2" font-size="12">34</text>
+<text x="206" y="359" fill="#FF9F0A" font-size="12" font-weight="700">DATA — control bus (0–14 V)</text>
+<rect x="40" y="371" width="440" height="26" rx="7" fill="#3A2A10"/>
+<rect x="40" y="371" width="5" height="26" rx="2" fill="#FF9F0A"/>
+<text x="52" y="389" fill="#fff" font-size="12" font-weight="700">14</text>
+<text x="126" y="389" fill="#AEAEB2" font-size="12">33</text>
+<text x="206" y="389" fill="#FF9F0A" font-size="12" font-weight="700">DATA S-GND / shield</text>
+<rect x="40" y="401" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="40" y="401" width="5" height="26" rx="2" fill="#48484A"/>
+<text x="52" y="419" fill="#fff" font-size="12" font-weight="500">3, 6</text>
+<text x="126" y="419" fill="#AEAEB2" font-size="12">26, 23</text>
+<text x="206" y="419" fill="#fff" font-size="12" font-weight="400">not connected</text>
+<rect x="510" y="85" width="460" height="320" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
+<text x="528" y="113" fill="#fff" font-size="15" font-weight="700">P003 · 14-pin "HEAD UNIT"</text>
+<text x="528" y="132" fill="#8E8E93" font-size="11">harness E-38 (1–14)</text>
+<text x="528" y="151" fill="#636366" font-size="10" font-weight="600">AMP PIN</text><text x="606" y="151" fill="#636366" font-size="10" font-weight="600">HARNESS</text><text x="686" y="151" fill="#636366" font-size="10" font-weight="600">SIGNAL</text>
+<rect x="520" y="161" width="440" height="26" rx="7" fill="#3A2A10"/>
+<rect x="520" y="161" width="5" height="26" rx="2" fill="#FF9F0A"/>
+<text x="532" y="179" fill="#fff" font-size="12" font-weight="700">4</text>
+<text x="606" y="179" fill="#AEAEB2" font-size="12">3</text>
+<text x="686" y="179" fill="#FF9F0A" font-size="12" font-weight="700">P-ON — power on (+12 V on ACC)</text>
+<rect x="520" y="191" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="191" width="5" height="26" rx="2" fill="#30D158"/>
+<text x="532" y="209" fill="#fff" font-size="12" font-weight="500">3 / 9</text>
+<text x="606" y="209" fill="#AEAEB2" font-size="12">4 / 12</text>
+<text x="686" y="209" fill="#fff" font-size="12" font-weight="400">FL IN + / − (from head unit)</text>
+<rect x="520" y="221" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="221" width="5" height="26" rx="2" fill="#30D158"/>
+<text x="532" y="239" fill="#fff" font-size="12" font-weight="500">11 / 10</text>
+<text x="606" y="239" fill="#AEAEB2" font-size="12">10 / 11</text>
+<text x="686" y="239" fill="#fff" font-size="12" font-weight="400">FR IN + / − (from head unit)</text>
+<rect x="520" y="251" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="251" width="5" height="26" rx="2" fill="#30D158"/>
+<text x="532" y="269" fill="#fff" font-size="12" font-weight="500">12</text>
+<text x="606" y="269" fill="#AEAEB2" font-size="12">9</text>
+<text x="686" y="269" fill="#fff" font-size="12" font-weight="400">input shield</text>
+<rect x="520" y="281" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="281" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="299" fill="#fff" font-size="12" font-weight="500">1 / 7</text>
+<text x="606" y="299" fill="#AEAEB2" font-size="12">6 / 14</text>
+<text x="686" y="299" fill="#fff" font-size="12" font-weight="400">Tweeter FL + / −</text>
+<rect x="520" y="311" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="311" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="329" fill="#fff" font-size="12" font-weight="500">2 / 8</text>
+<text x="606" y="329" fill="#AEAEB2" font-size="12">5 / 13</text>
+<text x="686" y="329" fill="#fff" font-size="12" font-weight="400">Tweeter FR + / −</text>
+<rect x="520" y="341" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="341" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="359" fill="#fff" font-size="12" font-weight="500">6 / 14</text>
+<text x="606" y="359" fill="#AEAEB2" font-size="12">1 / 7</text>
+<text x="686" y="359" fill="#fff" font-size="12" font-weight="400">Rear L + / −</text>
+<rect x="520" y="371" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="371" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="389" fill="#fff" font-size="12" font-weight="500">5 / 13</text>
+<text x="606" y="389" fill="#AEAEB2" font-size="12">2 / 8</text>
+<text x="686" y="389" fill="#fff" font-size="12" font-weight="400">Rear R + / −</text>
+<rect x="510" y="421" width="460" height="170" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
+<text x="528" y="449" fill="#fff" font-size="15" font-weight="700">P001 · 14-pin "AUDIO INPUT" (really outputs)</text>
+<text x="528" y="468" fill="#8E8E93" font-size="11">harness E-36 (41–54)</text>
+<text x="528" y="487" fill="#636366" font-size="10" font-weight="600">AMP PIN</text><text x="606" y="487" fill="#636366" font-size="10" font-weight="600">HARNESS</text><text x="686" y="487" fill="#636366" font-size="10" font-weight="600">SIGNAL</text>
+<rect x="520" y="497" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="497" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="515" fill="#fff" font-size="12" font-weight="500">4 / 11</text>
+<text x="606" y="515" fill="#AEAEB2" font-size="12">44 / 51</text>
+<text x="686" y="515" fill="#fff" font-size="12" font-weight="400">Reargate L + / −</text>
+<rect x="520" y="527" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="527" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="545" fill="#fff" font-size="12" font-weight="500">5 / 12</text>
+<text x="606" y="545" fill="#AEAEB2" font-size="12">43 / 50</text>
+<text x="686" y="545" fill="#fff" font-size="12" font-weight="400">Reargate R + / −</text>
+<rect x="520" y="557" width="440" height="26" rx="7" fill="#2C2C2E"/>
+<rect x="520" y="557" width="5" height="26" rx="2" fill="#64D2FF"/>
+<text x="532" y="575" fill="#fff" font-size="12" font-weight="500">6 / 13</text>
+<text x="606" y="575" fill="#AEAEB2" font-size="12">42 / 49</text>
+<text x="686" y="575" fill="#fff" font-size="12" font-weight="400">Centre + / −</text>
+<rect x="30" y="604" width="14" height="14" rx="3" fill="#FF9F0A"/><text x="50" y="615" fill="#AEAEB2" font-size="12">control (what the canbox uses)</text>
+<rect x="268" y="604" width="14" height="14" rx="3" fill="#30D158"/><text x="288" y="615" fill="#AEAEB2" font-size="12">audio in</text>
+<rect x="365" y="604" width="14" height="14" rx="3" fill="#64D2FF"/><text x="385" y="615" fill="#AEAEB2" font-size="12">speaker out</text>
+<rect x="481" y="604" width="14" height="14" rx="3" fill="#FF453A"/><text x="501" y="615" fill="#AEAEB2" font-size="12">+B</text>
+<rect x="539" y="604" width="14" height="14" rx="3" fill="#8E8E93"/><text x="559" y="615" fill="#AEAEB2" font-size="12">ground</text>
+<rect x="623" y="604" width="14" height="14" rx="3" fill="#48484A"/><text x="643" y="615" fill="#AEAEB2" font-size="12">NC</text>
+<text x="30" y="641" fill="#8E8E93" font-size="12">Sources: CV-0MW7B51 service manual, pinoutguide.com. Wire colours vary between harnesses: always check with a multimeter.</text>
+<text x="30" y="659" fill="#8E8E93" font-size="12">The 2013+ amplifier 8701A475 uses the same 18-pin housing but pins 13/14 are IE-BUS +/− (different protocol, not supported).</text>
+</svg>

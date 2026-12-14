@@ -1,0 +1,145 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'com.pajero.sound'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.pajero.sound'
+        minSdk 24
+        // 25, not 26+: the manifest BootReceiver must get FYT's implicit com.fyt.boot.ACCON broadcast (see AmpService.kt)
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 25
+        versionCode 19
+        versionName '0.7.0'
+        // launcher icon: generated from branding/logo_emblem.png when present, else the system default icon
+        manifestPlaceholders = [appIcon: file('branding/logo_emblem.png').exists() ? '@mipmap/ic_launcher' : '@android:drawable/sym_def_app_icon']
+    }
+
+    // Release signing: android/keystore.properties (or $PAJERO_KEYSTORE_PROPS) with storeFile/storePassword/keyAlias/
+    // keyPassword. Never committed. Without it the release APK is signed with the debug key (local testing only).
+    def ksProps = new Properties()
+    def ksFile = file(System.getenv('PAJERO_KEYSTORE_PROPS') ?: rootProject.file('keystore.properties').exists()
+        ? rootProject.file('keystore.properties').path : rootProject.file('keystore/keystore.properties').path)
+    if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+    signingConfigs {
+        release {
+            if (ksProps['storeFile']) {
+                storeFile file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksProps['storeFile'] ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    buildFeatures { compose true }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    def bom = platform('androidx.compose:compose-bom:2024.09.03')
+    implementation bom
+    implementation 'androidx.activity:activity-compose:1.9.2'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// ---------------------------------------------------------------- user-supplied branding (private use)
+// branding/logo.png (or logo.xml)  -> drawable "brand_logo"  (else: text wordmark)
+// branding/logo_emblem.png (512x512, white diamond, transparent bg) -> drawable "brand_emblem" (else: "RF" text)
+//   + generated launcher icon (adaptive: black background, emblem inside the 66 dp safe zone; legacy 192 px)
+// (branding/hero.png is kept as the user's reference photo only — not built into the app: plain black UI)
+// branding/fonts/SF-Pro-Text-*.otf, SF-Pro-Display-*.otf -> font "sf_pro_text_<weight>", "sf_pro_display_<weight>"
+//   (only if the user has them; SF Pro is licensed for Apple platforms, never downloaded/bundled by us; else Inter)
+def brandingOut = layout.buildDirectory.dir("generated/branding/res")
+android.sourceSets.main.res.srcDirs += brandingOut
+// Sync (not Copy): a removed private asset disappears from the build too
+def copyBranding = tasks.register('copyBranding', Sync) {
+    into brandingOut
+    from('branding') {
+        include 'logo.png', 'logo.xml'
+        rename { n -> 'brand_' + n }
+        into 'drawable-nodpi'
+    }
+    from('branding') {
+        include 'logo_emblem.png'
+        rename { n -> 'brand_emblem.png' }
+        into 'drawable-nodpi'
+    }
+    from('branding/fonts') {
+        include 'SF-Pro-Text-*.otf', 'SF-Pro-Display-*.otf', 'SF-Pro-Text-*.ttf', 'SF-Pro-Display-*.ttf'
+        rename { n -> n.toLowerCase().replace('-', '_') }
+        into 'font'
+    }
+}
+
+def emblemSrc = file('branding/logo_emblem.png')
+def iconOut = layout.buildDirectory.dir("generated/branding/icon")
+android.sourceSets.main.res.srcDirs += iconOut
+def makeLauncherIcon = tasks.register('makeLauncherIcon') {
+    inputs.files(fileTree('branding') { include 'logo_emblem.png' })
+    outputs.dir iconOut
+    doLast {
+        def out = iconOut.get().asFile
+        project.delete(out)
+        if (!emblemSrc.exists()) return
+        System.setProperty('java.awt.headless', 'true')
+        def src = javax.imageio.ImageIO.read(emblemSrc)
+        def render = { int canvas, int emblem, boolean legacyBg ->
+            def img = new java.awt.image.BufferedImage(canvas, canvas, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = img.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+            g.setRenderingHint(java.awt.RenderingHints.KEY_RENDERING, java.awt.RenderingHints.VALUE_RENDER_QUALITY)
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON)
+            if (legacyBg) {
+                g.setColor(java.awt.Color.BLACK)
+                int r = (int) (canvas * 0.22)
+                g.fillRoundRect(0, 0, canvas, canvas, r, r)
+            }
+            int o = (int) ((canvas - emblem) / 2)
+            g.drawImage(src, o, o, emblem, emblem, null)
+            g.dispose()
+            img
+        }
+        def write = { img, String rel ->
+            def f = new File(out, rel); f.parentFile.mkdirs(); javax.imageio.ImageIO.write(img, 'png', f)
+        }
+        // adaptive foreground 108 dp @ xxxhdpi = 432 px; safe zone = 66 dp circle (264 px). The diamond's corners touch
+        // the image edges, so an emblem of 240 px stays inside the circle with a small margin.
+        write(render(432, 240, false), 'mipmap-xxxhdpi/ic_launcher_foreground.png')
+        // legacy (API 24/25): 48 dp @ xxxhdpi = 192 px, black rounded square
+        write(render(192, 140, true), 'mipmap-xxxhdpi/ic_launcher.png')
+        def xml = new File(out, 'mipmap-anydpi-v26/ic_launcher.xml'); xml.parentFile.mkdirs()
+        xml.text = '''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@android:color/black" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
+'''
+    }
+}
+tasks.named('preBuild') { dependsOn copyBranding, makeLauncherIcon }

@@ -1,0 +1,24 @@
+# build output
+build/
+build-*/
+*.o
+*.elf
+*.lst
+__pycache__/
+.gradle/
+android/local.properties
+android/**/build/
+
+# never commit signing keys
+*.jks
+*.keystore
+keystore.properties
+
+# private branding (logo files are added locally for release builds, see NOTICE.md)
+android/pajero-sound/branding/
+
+# vendor firmware is not redistributed as a separate file (see docs/BUILD.md)
+*.iap
+
+# release staging
+dist/

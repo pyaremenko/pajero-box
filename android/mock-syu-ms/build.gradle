@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Fake FYT system service for the emulator: package com.syu.ms, service app.ToolkitService.
+// Bridges the com.syu.ipc Binder API to pajero-sim over TCP (10.0.2.2:7700 = host from the emulator).
+// Reports the versionCode of the user's real com.syu.ms (26.0109) by default; apps pick the amp-state slot base
+// from it (125 for 26.x, 121 for 24.x). Emulate 24.0705: ./gradlew :mock-syu-ms:assembleRelease -PmsVersion=24
+// (and switch pajero-sim with {"a":"ms_version","v":24}).
+def msVer = (project.findProperty('msVersion') ?: '26').toString()
+android {
+    namespace 'com.syu.ms'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.syu.ms'
+        minSdk 24
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 29
+        versionCode msVer == '24' ? 2124070519 : 2126010909
+        versionName msVer == '24' ? 'sim-24.0705' : 'sim-26.0109'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

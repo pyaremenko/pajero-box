@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pajero Sound</string>
+
+    <!-- navigation -->
+    <string name="tab_amp">Amplifier</string>
+    <string name="tab_tone">Tone</string>
+    <string name="tab_presets">Presets</string>
+    <string name="tab_test">Channels</string>
+    <string name="tab_dsp">Teyes DSP</string>
+    <string name="tab_diag">Diagnostics</string>
+
+    <!-- amp status -->
+    <string name="st_no_ms">Head unit service not found</string>
+    <string name="st_no_amp">Amplifier not responding</string>
+    <string name="st_no_pjb">Protocol 354 only (no bridge firmware)</string>
+    <string name="st_running">Amplifier running</string>
+    <string name="st_state">Amplifier: %1$s</string>
+
+    <!-- amplifier tab -->
+    <string name="volume">Volume</string>
+    <string name="vol_caption">Head unit</string>
+    <string name="amp_volume">Amplifier level %1$d of 45</string>
+    <string name="subwoofer">Subwoofer</string>
+    <string name="sub_needs_pjb">Direct 0–5 control needs the bridge firmware. Now following Punch (%1$d).</string>
+    <string name="fader_balance">Fader and balance</string>
+    <string name="fader">Fader</string>
+    <string name="balance">Balance</string>
+    <string name="centre">Centre</string>
+    <string name="driver">Driver</string>
+    <string name="estimated">Estimated output per speaker</string>
+    <string name="sound_field">Sound field</string>
+    <string name="pl2_position">Pro Logic II position</string>
+    <string name="pl2_only">Applies to the PL II sound fields</string>
+
+    <!-- tone tab -->
+    <string name="amp_tone">Amplifier tone</string>
+    <string name="bass">Bass</string>
+    <string name="mid">Mid</string>
+    <string name="treble">Treble</string>
+    <string name="reset_tone">Reset to 0</string>
+    <string name="amp_eq">Amplifier EQ curve</string>
+    <string name="amp_eq_note">Classic is flat. Fine tuning lives in the 27-band equalizer on the Teyes DSP tab. How these curves interact with Bass/Mid/Treble on the real amplifier is not verified yet.</string>
+
+    <!-- presets tab -->
+    <string name="presets">Presets</string>
+    <string name="apply">Apply</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="save_current">Save current settings</string>
+    <string name="name">Name</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="with_dsp">Include Teyes DSP settings</string>
+    <string name="saved">Saved \"%1$s\"</string>
+    <string name="bridge_slots_note">The first four presets are also written to the bridge memory when applied.</string>
+    <string name="preset_summary">%1$s, sub %2$d, bass %3$+d%4$s</string>
+    <string name="plus_dsp">, with DSP</string>
+    <string name="my_preset">My preset</string>
+
+    <!-- test tab -->
+    <string name="tap_speaker">Tap a speaker to play a test tone</string>
+    <string name="test">Speaker test</string>
+    <string name="test_needs_pjb">The speaker test needs the bridge firmware.</string>
+    <string name="stop">Stop</string>
+    <string name="beep">Beep</string>
+
+    <!-- teyes dsp tab -->
+    <string name="teyes_eq">Teyes equalizer</string>
+    <string name="unknown_driver">Unknown sound driver (%1$d). Showing values only; writing is off.</string>
+    <string name="headroom">Largest boost %1$+d dB</string>
+    <string name="auto_headroom">Lower all bands</string>
+    <string name="band_n">Band %1$d</string>
+    <string name="safe_test">Write test</string>
+    <string name="safe_test_note">Before the first change the app reads every band, raises band 2 by 1 dB, waits for the head unit to confirm, then puts it back.</string>
+    <string name="run_test">Run write test</string>
+    <string name="levels">Levels</string>
+    <string name="loudness">Loudness</string>
+    <string name="power_cond">Power conditioning</string>
+    <string name="power_cond_note">Signal level sent to the amplifier. Raise it if the system is quiet, lower it if you hear clipping or drop-outs.</string>
+    <string name="source_gain">%1$s gain</string>
+    <string name="rf_safe">Settings in front of the factory amplifier</string>
+    <string name="rf_safe_note">These Teyes settings must stay neutral so they don\'t fight the amplifier:</string>
+    <string name="rf_safe_ok">All neutral</string>
+    <string name="rf_safe_drift">%1$d changed</string>
+    <string name="apply_neutral">Make neutral</string>
+    <string name="watch">Keep them neutral automatically</string>
+
+    <!-- diagnostics tab -->
+    <string name="d_slots">Amp state slots %1$d–%2$d (by com.syu.ms version)</string>
+    <string name="d_service">Head unit service com.syu.ms %1$s</string>
+    <string name="d_profile">CAN profile %1$d (protocol %2$d)</string>
+    <string name="d_profile_hint">select XP(H)2014</string>
+    <string name="d_link">Canbox link: %1$d live updates%2$s</string>
+    <string name="d_state">Amplifier state frame 0x17: %1$s</string>
+    <string name="d_pjb">Bridge extension: %1$s</string>
+    <string name="d_upgrade">Canbox upgrade type %1$d</string>
+    <string name="d_dsp">Teyes sound processor: %1$s</string>
+    <string name="d_echo">Unconfirmed DSP writes: %1$d</string>
+    <string name="yes">received</string>
+    <string name="no">missing</string>
+    <string name="save_log">Save log</string>
+    <string name="log">Log</string>
+
+    <!-- v3 -->
+    <string name="drag_cabin">Drag inside the car to move the sound</string>
+    <string name="level">Level</string>
+    <string name="playing">playing %1$s</string>
+    <string name="checks">Checks</string>
+    <string name="flat">Flat</string>
+    <string name="dsp_settings">Settings</string>
+    <string name="done">Done</string>
+    <string name="teyes_presets">Teyes presets</string>
+    <string name="gain">Gain</string>
+    <string name="eq_hint">Tap or drag on the bands. Select a band to fine-tune its gain, Q and frequency.</string>
+    <!-- v5: canbox choice, Hiworld MT08 (patched) -->
+    <string name="tab_settings">Settings</string>
+    <string name="st_hiworld">Hiworld MT08 · no read-back</string>
+    <string name="st_hiworld_ok">Amplifier OK · volume %1$d</string>
+    <string name="st_hiworld_alive">Amplifier answers</string>
+    <string name="st_hiworld_silent">Amplifier not answering</string>
+    <string name="st_hiworld_stale">Box stopped reporting</string>
+    <string name="st_hiworld_warn">Amplifier rejects frames · see Settings</string>
+    <string name="amp_volume_hw">Amplifier level %1$d of %2$d (follows the head unit volume)</string>
+    <string name="amp_volume_fixed">Amplifier fixed at %1$d, volume stays in the Teyes DSP</string>
+    <string name="test_hiworld">The speaker test is not supported with the Hiworld MT08 box yet.</string>
+    <string name="hw_presets_note">Presets are kept in the app; the box (PJ4+) remembers only the current settings.</string>
+    <string name="d_profile_hint_hw">select HIWORLD → Mitsubishi Pajero 2011</string>
+    <string name="d_hw_sent">Hiworld commands sent: %1$d, last %2$s</string>
+    <string name="canbox">Canbox</string>
+    <!-- v5.5: traffic log -->
+    <string name="log_title">Log · %1$d lines</string>
+    <string name="log_live">live</string>
+    <string name="log_paused">paused</string>
+    <string name="log_pause">Pause</string>
+    <string name="log_resume">Resume</string>
+    <string name="log_clear">Clear view</string>
+    <string name="log_share">Share log</string>
+    <string name="d_logcat_on">Logcat capture on (READ_LOGS): %1$d lines</string>
+    <string name="d_logcat_off">Logcat capture off: READ_LOGS not granted</string>
+    <string name="d_canbox_rx">Canbox RX frames (CANBUS 1019/1024): %1$d</string>
+    <string name="mcu_overlay">On-screen MCU protocol overlay (debug)</string>
+    <string name="mcu_overlay_note">com.syu.ms draws all MCU RX/TX, incl. canbox commands. Off clears the flag, but the overlay stays on screen until the head unit reboots.</string>
+    <string name="mcu_debug">Optional, every MCU RX frame into the log (needs READ_LOGS):\n%1$s</string>
+    <string name="logcat_grant">Grant once from a PC, then restart the app:\n%1$s\n%2$s</string>
+    <string name="box_xp">PajeroBox bridge (XP 2014)</string>
+    <string name="box_hw">Hiworld MT08 (patched)</string>
+    <string name="box_xp_note">Teyes profile XP → Mitsubishi → 2014(H). The bridge reports the amplifier state back to the app.</string>
+    <string name="box_hw_note">Teyes profile HIWORLD → Mitsubishi Pajero 2011, patched MT08 firmware. The box keeps the amp settings, restores them at power-on and gives them back to the app at start (PJ5+). Tested in the car (Pajero IV 2007, Teyes CC3).</string>
+    <string name="hw_volume">Volume</string>
+    <string name="amp_vol_mode">Volume in the amplifier</string>
+    <string name="amp_vol_mode_note">On: the head unit knob drives the amplifier and Teyes keeps its DSP at a fixed level. This needs the app running (the box never sees the Teyes volume). Off: the knob is the normal Teyes volume, works without the app; the amplifier stays at the fixed level below, saved in the box (PJ4+).</string>
+    <string name="fixed_level">Amplifier level</string>
+    <string name="fixed_level_note">The amplifier sits at this level, the Teyes knob does the rest. 35 = factory head unit level. Higher = more headroom at low Teyes volumes, but the Teyes minimum gets louder.</string>
+    <string name="box_status">Box memory and read-back</string>
+    <string name="sync_waiting">Waiting for the settings kept in the box…</string>
+    <string name="sync_box">Settings at start were taken from the box (the box keeps the master copy).</string>
+    <string name="sync_app">The box had no settings (or firmware older than PJ5): the app\'s copy was sent to it.</string>
+    <string name="restore_confirm">Tap again to wipe</string>
+    <string name="box_status_none">No report from the box yet (needs firmware PJ4 or newer).</string>
+    <string name="box_status_stale">The box stopped reporting (no report for 10 s).</string>
+    <string name="box_amp_silent">Amplifier does not answer the box.</string>
+    <string name="box_amp_alive">Amplifier answers; no state reply yet.</string>
+    <string name="box_amp_state">Amplifier reports: volume %1$d, fader %2$+d (front +), balance %3$+d (left +).</string>
+    <string name="box_acks">Amp replies: %1$d ok, %2$d rejected, %3$d not initialised. Tone frame: %4$s.</string>
+    <string name="box_flash_saved">Settings saved in the box (%1$d saves since power-on).</string>
+    <string name="box_flash_pending">Saving in the box in a few seconds…</string>
+    <string name="box_flash_err">Saving in the box FAILED (flash verify error).</string>
+    <string name="box_flash_loaded">Restored at power-on.</string>
+    <string name="vol_cap">Amplifier volume cap</string>
+    <string name="vol_cap_warn">45 = full original range (factory head unit / Teyes XP 2014). Lower it for the first tests; the curve is scaled, every knob step still counts. The box firmware has its own hard cap (45, or 30 in the test build).</string>
+    <string name="restore_stock">Restore stock amp</string>
+    <string name="resend">Send all now</string>
+    <string name="fw_cap">Box firmware %1$s: hard cap %2$d, the knob is scaled to %3$d.</string>
+    <string name="fw_cap_unknown">Box firmware cap unknown (version not reported yet or stock firmware).</string>
+    <string name="hw_status">Sent %1$d commands · Teyes volume %2$d → amplifier %3$d</string>
+    <string name="svc_channel">Amplifier link</string>
+    <string name="svc_title">Pajero Sound</string>
+    <string name="svc_text">Keeping the Hiworld box and amplifier in sync</string>
+</resources>

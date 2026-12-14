@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0A84FF"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF9F0A"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#30D158"/></marker>
+  </defs>
+  <rect width="1000" height="560" rx="18" fill="#000"/>
+  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">How one setting travels (example: balance 2 steps to the left)</text>
+  <text x="30" y="62" fill="#8E8E93" font-size="13">Checksums: Hiworld CS = (LEN + CMD + ΣDATA − 1) mod 256 · Rockford CS = (0xFF − Σbytes − n_data) mod 256</text>
+
+  <!-- lanes -->
+  <g font-size="14" font-weight="700" fill="#fff">
+    <rect x="40" y="84" width="170" height="40" rx="10" fill="#0A84FF"/><text x="62" y="109">Pajero Sound</text>
+    <rect x="290" y="84" width="170" height="40" rx="10" fill="#2C2C2E"/><text x="306" y="109">Teyes com.syu.ms</text>
+    <rect x="540" y="84" width="170" height="40" rx="10" fill="#2C2C2E" stroke="#0A84FF"/><text x="558" y="109">MT08 + patch</text>
+    <rect x="790" y="84" width="170" height="40" rx="10" fill="#2C2C2E"/><text x="808" y="109">Rockford amp</text>
+  </g>
+  <g stroke="#3A3A3C" stroke-width="2" stroke-dasharray="4 5">
+    <path d="M125 124 V540"/><path d="M375 124 V540"/><path d="M625 124 V540"/><path d="M875 124 V540"/>
+  </g>
+
+  <!-- 1 -->
+  <path d="M125 160 H370" stroke="#0A84FF" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="135" y="152" fill="#fff" font-size="12">CANBUS module cmd(1, {0xA2, 13})</text>
+  <!-- 2 -->
+  <path d="M375 200 H620" stroke="#0A84FF" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="385" y="192" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">5A A5 02 1B A2 0D CS</text>
+  <text x="385" y="216" fill="#8E8E93" font-size="11">UART 38400 via the canbox harness</text>
+  <!-- 3 -->
+  <path d="M625 250 H870" stroke="#FF9F0A" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="635" y="242" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">21 VV FF 0D 00 CS</text>
+  <text x="635" y="266" fill="#8E8E93" font-size="11">in the 400 ms cycle (vol/fader/balance)</text>
+  <!-- 4 -->
+  <path d="M875 296 H630" stroke="#FF9F0A" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="700" y="288" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">81 7E</text>
+  <text x="746" y="288" fill="#8E8E93" font-size="11">accepted</text>
+  <!-- 5 query -->
+  <path d="M625 336 H870" stroke="#FF9F0A" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="635" y="328" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">28 00 D6</text>
+  <text x="712" y="328" fill="#8E8E93" font-size="11">state query [I]</text>
+  <path d="M875 372 H630" stroke="#FF9F0A" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="652" y="364" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">81 00 61 VV FF BB SS CS</text>
+  <!-- flash -->
+  <rect x="560" y="392" width="130" height="44" rx="10" fill="#1C1C1E" stroke="#30D158"/>
+  <text x="574" y="411" fill="#30D158" font-size="12" font-weight="700">flash 0x0801F400</text>
+  <text x="574" y="427" fill="#8E8E93" font-size="11">saved after 5 s</text>
+  <!-- 6 status -->
+  <path d="M625 470 H380" stroke="#30D158" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="392" y="462" fill="#fff" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">5A A5 18 7A d0…d23 CS</text>
+  <text x="392" y="486" fill="#8E8E93" font-size="11">every second: amp state + stored values</text>
+  <path d="M375 510 H130" stroke="#30D158" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="140" y="502" fill="#fff" font-size="12">raw UART tap (CANBUS 1019)</text>
+  <text x="140" y="530" fill="#8E8E93" font-size="11">app shows "Amplifier reports …"</text>
+</svg>

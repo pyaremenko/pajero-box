@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1000" height="520" rx="18" fill="#000"/>
+  <text x="30" y="40" fill="#fff" font-size="20" font-weight="700">The amplifier DATA line (electrical, simplified)</text>
+  <text x="30" y="62" fill="#8E8E93" font-size="13">Our redrawing of the input stage in the CV-0MW7B51 service manual. Component values from the manual; the master side is an assumption.</text>
+
+  <!-- master side -->
+  <rect x="30" y="90" width="300" height="250" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
+  <text x="48" y="118" fill="#fff" font-size="15" font-weight="700">Bus master (canbox)</text>
+  <text x="48" y="137" fill="#8E8E93" font-size="11">Hiworld MT08: USART1 PA9/PA10, 14000 baud 8E1 [V]</text>
+  <text x="48" y="153" fill="#8E8E93" font-size="11">driver on the board: not identified [I]</text>
+  <rect x="60" y="175" width="120" height="44" rx="8" fill="#2C2C2E"/>
+  <text x="74" y="195" fill="#fff" font-size="12">MCU UART</text>
+  <text x="74" y="211" fill="#8E8E93" font-size="10">TX / RX 3.3 V</text>
+  <rect x="200" y="175" width="110" height="44" rx="8" fill="#2C2C2E" stroke="#FF9F0A" stroke-dasharray="4 3"/>
+  <text x="212" y="195" fill="#fff" font-size="12">12 V driver</text>
+  <text x="212" y="211" fill="#8E8E93" font-size="10">LIN-like? [I]</text>
+  <path fill="none" d="M180 197 H200" stroke="#8E8E93" stroke-width="2"/>
+  <text x="48" y="250" fill="#AEAEB2" font-size="11">Pull-up to +B: not seen on the amp side,</text>
+  <text x="48" y="266" fill="#AEAEB2" font-size="11">so most likely in the master [I].</text>
+  <text x="48" y="292" fill="#AEAEB2" font-size="11">A LIN transceiver (TJA1021 class) fits</text>
+  <text x="48" y="308" fill="#AEAEB2" font-size="11">electrically; the protocol is not LIN or K-Line.</text>
+  <path fill="none" d="M310 197 H420" stroke="#FF9F0A" stroke-width="3"/>
+
+  <!-- wire -->
+  <text x="345" y="186" fill="#FF9F0A" font-size="12" font-weight="700">DATA</text>
+  <text x="335" y="220" fill="#8E8E93" font-size="10">harness pin 34</text>
+
+  <!-- amp side -->
+  <rect x="420" y="90" width="550" height="250" rx="14" fill="#1C1C1E" stroke="#3A3A3C"/>
+  <text x="440" y="118" fill="#fff" font-size="15" font-weight="700">Amplifier input stage (P002-13)</text>
+  <!-- resistors 2x470 parallel -->
+  <path fill="none" d="M420 197 H450" stroke="#FF9F0A" stroke-width="3"/>
+  <rect x="450" y="186" width="56" height="22" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/>
+  <text x="455" y="178" fill="#fff" font-size="10">2 × 470 Ω ∥</text>
+  <path fill="none" d="M506 197 H560" stroke="#fff" stroke-width="1.6"/>
+  <circle cx="560" cy="197" r="3.5" fill="#fff"/>
+  <!-- zener -->
+  <path fill="none" d="M560 197 V240" stroke="#fff" stroke-width="1.6"/>
+  <path d="M548 240 H572 L560 256 Z" fill="none" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M546 256 H574 M546 256 v-4 M574 256 v4" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M560 256 V300" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M548 300 H572 M552 305 H568 M556 310 H564" stroke="#fff" stroke-width="1.6"/>
+  <text x="572" y="280" fill="#AEAEB2" font-size="10">D008 ≈ 27 V clamp</text>
+  <!-- TX transistor -->
+  <path fill="none" d="M560 197 H660 V215" stroke="#fff" stroke-width="1.6"/>
+  <circle cx="672" cy="232" r="20" fill="none" stroke="#fff" stroke-width="1.4"/>
+  <path fill="none" d="M664 220 V244 M664 226 L678 214 M664 238 L678 250 M678 250 V300" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M660 215 L664 220" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M666 300 H690 M670 305 H686 M674 310 H682" stroke="#fff" stroke-width="1.6"/>
+  <path fill="none" d="M664 232 H720" stroke="#fff" stroke-width="1.6"/>
+  <text x="692" y="296" fill="#AEAEB2" font-size="10">Q002 NPN (2SC2412K)</text>
+  <text x="692" y="310" fill="#AEAEB2" font-size="10">open collector = TX</text>
+  <text x="700" y="214" fill="#AEAEB2" font-size="10">← 22 kΩ ← MCU TX</text>
+  <!-- RX -->
+  <path fill="none" d="M560 197 H600 V160 H800" stroke="#fff" stroke-width="1.6"/>
+  <rect x="800" y="150" width="140" height="22" rx="4" fill="#2C2C2E"/>
+  <text x="808" y="165" fill="#fff" font-size="10">4.7 k / 1 k divider + 100 pF</text>
+  <path fill="none" d="M870 172 V196" stroke="#fff" stroke-width="1.6"/>
+  <rect x="800" y="196" width="140" height="22" rx="4" fill="#2C2C2E"/>
+  <text x="808" y="211" fill="#fff" font-size="10">Q003 NPN → MCU RX</text>
+  <text x="830" y="262" fill="#AEAEB2" font-size="10">Q001 PNP + D018: probably</text>
+  <text x="830" y="276" fill="#AEAEB2" font-size="10">suppresses own echo [I]</text>
+  <text x="830" y="300" fill="#AEAEB2" font-size="10">MCU: Renesas M16C/62P</text>
+  <text x="830" y="314" fill="#AEAEB2" font-size="10">DSP: AKM AK7732</text>
+
+  <!-- waveform -->
+  <text x="30" y="378" fill="#fff" font-size="15" font-weight="700">On the wire</text>
+  <text x="30" y="398" fill="#8E8E93" font-size="12">idle ≈ battery voltage, bits pull it down. 14100 baud (≈ 70.9 µs/bit), 8 data bits, even parity, 1 stop, LSB first.</text>
+  <path fill="none" d="M40 425 H120 V475 H155 V425 H190 V475 H260 V425 H295 V475 H330 V425 H400 V475 H435 V425 H520 V475 H555 V425 H640 V475 H710 V425 H960" stroke="#FF9F0A" stroke-width="2.5"/>
+  <text x="44" y="418" fill="#8E8E93" font-size="11">+12…14 V</text>
+  <text x="44" y="492" fill="#8E8E93" font-size="11">0 V</text>
+  <text x="125" y="492" fill="#AEAEB2" font-size="10">start</text>
+  <text x="720" y="452" fill="#AEAEB2" font-size="11">≈ 0.7 ms per byte, ≈ 2 ms between byte starts;</text>
+  <text x="720" y="468" fill="#AEAEB2" font-size="11">amp replies after ≈ 3.5 ms [F]</text>
+  <text x="30" y="510" fill="#636366" font-size="11">Never connect DATA or P-ON straight to a 3.3 V / 5 V pin. Shape of the waveform: illustrative, not a capture.</text>
+</svg>

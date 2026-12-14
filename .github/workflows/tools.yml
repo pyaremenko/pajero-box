@@ -1,0 +1,15 @@
+name: tools
+on:
+  push:
+    paths: ['fw/**', 'tools/**', 'emu/**', 'tests/**', '.github/workflows/tools.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch compiles (the .iap needs the stock Hiworld file, which is not in the repo)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gcc-arm-none-eabi
+          make -C fw/hiworld_mt08_patch TC=arm-none-eabi- build/patch.bin
+      - name: Python syntax
+        run: python3 -m py_compile fw/hiworld_mt08_patch/patch.py tools/hiworld_iap/*.py emu/hiworld_f103/*.py tests/*.py scripts/*.py
